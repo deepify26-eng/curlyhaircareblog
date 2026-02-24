@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curls & Co. | A Curly Hair Care Blog</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+        :root {
+            --bg-color: #fffaf4; /* Soft warm cream */
+            --primary-color: #ffb7b2; /* Bubbly pastel pink */
+            --secondary-color: #e2f0cb; /* Organic pastel green */
+            --text-dark: #5d4037; /* Warm earthy brown for text */
+            --text-light: #8d6e63;
+            --white: #ffffff;
+            --border-radius: 25px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            padding: 1.5rem 5%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom-left-radius: var(--border-radius);
+            border-bottom-right-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--secondary-color);
+            margin: 0 5%;
+            padding: 4rem 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(226, 240, 203, 0.4);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Layout */
+        .layout-container {
+            display: flex;
+            gap: 3rem;
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        main {
+            flex: 2;
+        }
+
+        aside {
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* Post Grid */
+        .post-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .post-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+        }
+
+        .post-img-placeholder {
+            height: 200px;
+            background-color: #ffdac1; /* Soft peach */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        .post-img-placeholder.green {
+            background-color: #b5ead7;
+        }
+
+        .post-img-placeholder.pink {
+            background-color: #ffb7b2;
+        }
+
+        .post-content {
+            padding: 1.5rem;
+        }
+
+        .post-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .post-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .read-more {
+            font-weight: 700;
+            color: var(--secondary-color);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .read-more:hover {
+            color: var(--primary-color);
+        }
+
+        /* Sidebar Widgets */
+        .widget {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.04);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .widget-title {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .author-img {
+            width: 120px;
+            height: 120px;
+            background-color: var(--bg-color);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            border: 4px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .author-name {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .author-bio {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top-left-radius: var(--border-radius);
+            border-top-right-radius: var(--border-radius);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .layout-container {
+                flex-direction: column;
+            }
+            nav ul {
+                display: none; /* Add a hamburger menu for mobile in production */
+            }
+            .hero {
+                padding: 3rem 1rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Curls & Co.</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Routines</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Embrace Your Natural Texture</h1>
+        <p>Your friendly guide to healthy, bouncy, and hydrated curls. Let's make every day a good hair day.</p>
+    </section>
+
+    <div class="layout-container">
+        <main>
+            <h2 class="section-title">Latest on the Blog</h2>
+            <div class="post-grid">
+                
+                <article class="post-card">
+                    <div class="post-img-placeholder green">Image: Shampoo Bottles</div>
+                    <div class="post-content">
+                        <span class="post-category">Product Review</span>
+                        <h3 class="post-title">The Absolute Best Sulfate-Free Shampoos for Bouncy Curls</h3>
+                        <p class="post-excerpt">Stripping your hair of its natural oils is a thing of the past. Here are the top gentle cleansers that won't weigh you down.</p>
+                        <br>
+                        <button class="read-more">Read Post &rarr;</button>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-img-placeholder pink">Image: Silk Pillowcase</div>
+                    <div class="post-content">
+                        <span class="post-category">Routines</span>
+                        <h3 class="post-title">My Foolproof Nighttime Routine for Frizz-Free Mornings</h3>
+                        <p class="post-excerpt">Wake up with perfect definition. From the pineapple method to the magic of silk bonnets, here is exactly what you need to do.</p>
+                        <br>
+                        <button class="read-more">Read Post &rarr;</button>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-img-placeholder">Image: Styling Cream</div>
+                    <div class="post-content">
+                        <span class="post-category">Styling</span>
+                        <h3 class="post-title">Mastering the 'Scrunch Out The Crunch' Technique</h3>
+                        <p class="post-excerpt">Got a gel cast? Don't panic. This simple styling secret is the key to achieving soft, touchable ringlets that last all week.</p>
+                        <br>
+                        <button class="read-more">Read Post &rarr;</button>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+        <aside>
+            <div class="widget">
+                <h3 class="widget-title">About the Author</h3>
+                <div class="author-img">Photo Here</div>
+                <h4 class="author-name">Deepshikha</h4>
+                <p class="author-bio">Welcome to my little corner of the internet! I'm sharing my personal journey of learning to love and care for my natural texture. Grab a cup of tea, stay a while, and let's talk curls.</p>
+            </div>
+
+            <div class="widget" style="background-color: var(--secondary-color);">
+                <h3 class="widget-title">Join the Curl Club</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 1rem;">Get weekly tips and product recommendations sent straight to your inbox.</p>
+                <input type="email" placeholder="Your email address" style="width: 100%; padding: 0.8rem; border-radius: 15px; border: none; margin-bottom: 1rem; font-family: inherit;">
+                <button style="width: 100%; padding: 0.8rem; border-radius: 15px; border: none; background-color: var(--primary-color); color: var(--text-dark); font-weight: bold; cursor: pointer; font-family: inherit;">Subscribe</button>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Curls & Co. Designed with 🤍</p>
+    </footer>
+
+</body>
+</html>
